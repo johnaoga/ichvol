@@ -1,4 +1,4 @@
-# CLAUDE.md — ichvol
+# AGENT.md — ichvol
 
 > AI context for the `ichvol` Python package.  
 > Read this before touching any file in this repo.
@@ -26,7 +26,7 @@ TheScuptor is sequential Visual Hull — same result for convex shapes; may diff
 
 ```
 ichvol/
-├── CLAUDE.md              ← you are here
+├── AGENT.md              ← you are here
 ├── README.md
 ├── pyproject.toml         ← Hatch build, metadata, scripts, tool config
 ├── src/

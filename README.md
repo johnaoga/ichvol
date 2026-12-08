@@ -5,7 +5,7 @@
 Implements the *3Ds-Intersect* and *TheScuptor* algorithms from:
 
 > Aoga J.O.R. & Hounkponou P.N. (2024).  
-> "New Algorithms for Three-Dimensional Reconstruction and Volume Evaluation  
+> "Three-Dimensional Reconstruction and Volume Evaluation  
 > of Intracranial Hematomas from Two-Dimensional Brain Scans."  
 > LRSIA-IFRI / ENSGMM, Benin.
 
@@ -147,8 +147,7 @@ If you use `ichvol` in research, please cite the original paper:
 ```bibtex
 @techreport{aoga2024ich,
   author    = {Aoga, John O.R. and Hounkponou, P.N.},
-  title     = {New Algorithms for Three-Dimensional Reconstruction and Volume
-               Evaluation of Intracranial Hematomas from Two-Dimensional Brain Scans},
+  title     = {Three-Dimensional Reconstruction and Volume Evaluation of Intracranial Hematomas from Two-Dimensional Brain Scans},
   institution = {LRSIA-IFRI / ENSGMM},
   year      = {2024},
   address   = {Benin},
