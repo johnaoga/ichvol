@@ -1,0 +1,71 @@
+name: Publish to PyPI
+
+on:
+  push:
+    tags:
+      - "v*.*.*"   # triggers on: git tag v0.1.0 && git push --tags
+
+jobs:
+  build:
+    name: Test and build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # hatch-vcs: tag v0.1.0 -> version 0.1.0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Hatch
+        run: pip install hatch
+
+      - name: Check version matches tag
+        run: |
+          version="$(hatch version)"
+          test "v${version}" = "${GITHUB_REF_NAME}" || {
+            echo "::error::hatch version ${version} does not match tag ${GITHUB_REF_NAME}"; exit 1; }
+
+      - name: Run full test suite (unit + benchmark)
+        run: hatch run test:all
+
+      - name: Build distributions
+        run: hatch build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish-pypi:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+
+    # OIDC Trusted Publisher — no stored API token needed.
+    # Register ichvol on https://pypi.org/manage/account/publishing/
+    # with:
+    #   GitHub owner:    johnaoga
+    #   Repository:      ichvol
+    #   Workflow:        publish-pypi.yml
+    #   Environment:     pypi
+    #
+    # Manual gate: in GitHub → Settings → Environments → "pypi", add yourself
+    # as a required reviewer. The job then waits for approval before uploading.
+    permissions:
+      id-token: write   # required for OIDC publish
+
+    environment:
+      name: pypi
+      url: https://pypi.org/p/ichvol
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
